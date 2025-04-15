@@ -8,7 +8,7 @@ Specific options can be  configured in one of two ways, depending on how you are
 
 If you are using Cloud AutoPkg Runner as a command line tool, configuration options are set as command line arguments.
 
-Please refer to the [[Command-Line-Arguments]] for a description of each argument.
+Please refer to the [[Command Line Arguments|Command-Line-Arguments]] for a description of each argument.
 
 ## Python Import
 

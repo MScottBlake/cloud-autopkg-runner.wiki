@@ -2,7 +2,7 @@
 
 The cloud-autopkg-runner library provides a command-line interface (CLI) for running AutoPkg recipes. [uv](https://docs.astral.sh/uv/) is recommended (`uv run cloud-autopkg-runner [OPTIONS]`), but you can also call it from the command line as a Python module (`python3 -m cloud_autopkg_runner [OPTIONS]`).
 
-Please refer to [[Command-Line-Arguments]] for a complete list of available command line arguments.
+Please refer to [[Command Line Arguments|Command-Line-Arguments]] for a complete list of available command line arguments.
 
 The examples in this document will assume you are using `uv` for simplicity.
 
@@ -47,7 +47,7 @@ uv run cloud-autopkg-runner --recipe Firefox.pkg.recipe  --recipe-list recipes.j
 
 ## Setting the Verbosity Level
 
-Use the `-v` option to control the verbosity level. You can specify it multiple times for increased verbosity (e.g., `-vvv`). Refer to [[Verbosity-Levels]] for more information.
+Use the `-v` option to control the verbosity level. You can specify it multiple times for increased verbosity (e.g., `-vvv`). Refer to [[Verbosity Levels|Verbosity-Levels]] for more information.
 
 ```bash
 uv run cloud-autopkg-runner -vv --recipe Firefox.pkg.recipe
