@@ -68,4 +68,3 @@ Cloud AutoPkg Runner calls each recipe with the `--report-plist` AutoPkg argumen
 ```bash
 uv run cloud-autopkg-runner --report-dir /path/to/AutoPkg/reports --recipe Firefox.pkg.recipe
 ```
-
