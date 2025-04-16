@@ -4,6 +4,7 @@ Even though Cloud AutoPkg Runner can be run as a command line tool, it is instal
 
 ## Prerequisites
 
+* Requires macOS
 * Python 3.10 or higher
 * [AutoPkg](https://github.com/autopkg/autopkg) installed and configured
 
