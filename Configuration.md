@@ -12,16 +12,14 @@ Please refer to the [[Command Line Arguments|Command-Line-Arguments]] for a desc
 
 ## Python Import
 
-If you are using Cloud AutoPkg Runner as a Python import, most of the same options are available, but they are set using the `AppConfig` class.
+If you are using Cloud AutoPkg Runner as a Python import, most of the same options are available, but they are set using `settings`.
 
 ```python
-from cloud_autopkg_runner import AppConfig
+from cloud_autopkg_runner import settings
 
-AppConfig.set_config(
-    cache_file="metadata_cache.json",
-    log_file="autopkg_runner.log",
-    max_concurrency=10,
-    report_dir="recipe_reports/",
-    verbosity_level=1,
-)
+settings.cache_file="metadata_cache.json",
+settings.log_file="autopkg_runner.log",
+settings.max_concurrency=10,
+settings.report_dir="recipe_reports/",
+settings.verbosity_level=1,
 ```

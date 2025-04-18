@@ -1,15 +1,15 @@
 # Verbosity Levels
 
-Verbosity Levels can be set using the command line argument `-v` or using `AppConfig.set_config(verbosity_level=1)`.
+Verbosity Levels can be set using the command line argument `-v` or using `settings.verbosity_level = 1` in Python.
 
 ```bash
 uv run cloud-autopkg-runner -vv --recipe Firefox.pkg.recipe
 ```
 
 ```python
-from cloud_autopkg_runner import AppConfig
+from cloud_autopkg_runner import settings
 
-AppConfig.set_config(verbosity_level=2)
+settings.verbosity_level = 2
 ```
 
 These statements are identical; they both set the verbosity level to 2.
