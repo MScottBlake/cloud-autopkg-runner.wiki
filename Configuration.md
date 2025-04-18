@@ -17,9 +17,9 @@ If you are using Cloud AutoPkg Runner as a Python import, most of the same optio
 ```python
 from cloud_autopkg_runner import settings
 
-settings.cache_file="metadata_cache.json",
-settings.log_file="autopkg_runner.log",
-settings.max_concurrency=10,
-settings.report_dir="recipe_reports/",
-settings.verbosity_level=1,
+settings.cache_file = "metadata_cache.json"
+settings.log_file = "autopkg_runner.log"
+settings.max_concurrency = 10
+settings.report_dir = "recipe_reports/"
+settings.verbosity_level = 1
 ```
