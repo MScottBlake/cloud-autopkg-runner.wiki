@@ -20,6 +20,8 @@ from cloud_autopkg_runner import settings
 settings.cache_file = "metadata_cache.json"
 settings.log_file = "autopkg_runner.log"
 settings.max_concurrency = 10
+settings.pre_processors = ["com.example/ExamplePreProcessor"]
+settings.post_processors = ["com.example/ExamplePostProcessor"]
 settings.report_dir = "recipe_reports/"
 settings.verbosity_level = 1
 ```

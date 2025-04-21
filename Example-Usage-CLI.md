@@ -68,3 +68,11 @@ Cloud AutoPkg Runner calls each recipe with the `--report-plist` AutoPkg argumen
 ```bash
 uv run cloud-autopkg-runner --report-dir /path/to/AutoPkg/reports --recipe Firefox.pkg.recipe
 ```
+
+## Specifying Pre and/or Post Processors
+
+You can specify `--pre-processor` and/or `--post-processor` multiple times and Cloud AutoPkg Runner will make sure they are all added to the AutoPkg run command in the order they are defined.
+
+```bash
+uv run cloud-autopkg-runner --recipe Firefox.pkg.recipe --pre-processor MunkiSetDefaultCatalog
+```
