@@ -25,3 +25,51 @@ python3 -m pip install cloud-autopkg-runner
 ```bash
 poetry add cloud-autopkg-runner
 ```
+
+## Installing Cache Plugins
+
+Some of the cache plugins require extra dependencies, so they need to be installed with the tool. While not all of the plugins need extra dependencies, it is considered best practice to designate your desired plugin to be prepared for future changes.
+
+> [!NOTE]
+> Available options: `azure`, `gcs`, `json`, `s3`, `sqlite`.
+
+### Azure Blob Stoage
+
+```bash
+uv add cloud-autopkg-runner[azure]
+```
+
+### Google Cloud Storage
+
+```bash
+uv add cloud-autopkg-runner[gcs]
+```
+
+### JSON
+
+```bash
+uv add cloud-autopkg-runner[json]
+```
+
+### AWS S3
+
+```bash
+uv add cloud-autopkg-runner[s3]
+```
+
+### SQLite
+
+```bash
+uv add cloud-autopkg-runner[sqlite]
+```
+
+### Combinations
+
+Multiple plugin dependencies can all be installed together if you need to make sure dependencies are full installed for all possibilities.
+
+```bash
+uv add cloud-autopkg-runner[json,s3]
+```
+
+> [!NOTE]
+> While multiple plugins may be installed, only one plugin can be used at a time.

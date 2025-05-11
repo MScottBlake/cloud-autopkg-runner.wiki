@@ -7,24 +7,22 @@ This script will verify trust info before it runs the recipe. This allows you to
 ```python
 import asyncio
 import json
-import logging
 from pathlib import Path
 
-from cloud_autopkg_runner.file_utils import create_dummy_files
-from cloud_autopkg_runner.metadata_cache import MetadataCacheManager
-from cloud_autopkg_runner.recipe import Recipe
-
+from cloud_autopkg_runner import Recipe, Settings, file_utils, logging_config
 
 async def main() -> None:
-    logger = logging.getLogger(__name__)
+    logger = logging_config.get_logger(__name__)
+    settings = Settings()
 
-    metatada_cache_path = Path("/path/to/metadata_cache.json")
-    metadata_cache = await MetadataCacheManager.load(metatada_cache_path)
+    settings.cache_plugin = "s3"
+    settings.cloud_container_name = "my_bucket_name"
+    settings.cache_file = "path/to/my_metadata_cache.json"
 
     recipe_list_path = Path("/path/to/recipe_list.json")
     recipe_list = json.loads(recipe_list_path.read_text())
 
-    await create_dummy_files(recipe_list, metadata_cache)
+    await file_utils.create_dummy_files(recipe_list)
 
     for recipe_name in recipe_list:
         logger.info("Processing %s", recipe_name)

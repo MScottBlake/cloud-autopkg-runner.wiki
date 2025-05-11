@@ -4,7 +4,8 @@ The cloud-autopkg-runner library provides a command-line interface (CLI) for run
 
 Please refer to [[Command Line Arguments|Command-Line-Arguments]] for a complete list of available command line arguments.
 
-The examples in this document will assume you are using `uv` for simplicity.
+> [!NOTE]
+> For simplicity, the examples in this document will assume you are using `uv`.
 
 ## Running Recipes
 
@@ -75,4 +76,33 @@ You can specify `--pre-processor` and/or `--post-processor` multiple times and C
 
 ```bash
 uv run cloud-autopkg-runner --recipe Firefox.pkg.recipe --pre-processor MunkiSetDefaultCatalog
+```
+
+## Using different cache plugins
+
+You can designate how the metadata cache is stored by changing the cache plugin that is used during operation.
+
+> [!IMPORTANT]
+> Make sure your desired plugin is [[installed|Installation]].
+
+When you run the script, you will need to define which plugin to use with `--cache-plugin`, then configure it. Please refer to the [[Command Line Arguments|Command-Line-Arguments]] for a description of each argument.
+
+```bash
+uv run cloud-autopkg-runner --recipe Firefox.pkg.recipe --cache-plugin azure --cloud-container-name container_name_here --cache-file path/to/cache/file --azure-account-url https://fake_storage_account.blob.core.windows.net
+```
+
+```bash
+uv run cloud-autopkg-runner --recipe Firefox.pkg.recipe --cache-plugin gcs --cloud-container-name bucket_name_here --cache-file path/to/cache/file
+```
+
+```bash
+uv run cloud-autopkg-runner --recipe Firefox.pkg.recipe --cache-plugin json --cache-file path/to/cache/file
+```
+
+```bash
+uv run cloud-autopkg-runner --recipe Firefox.pkg.recipe --cache-plugin s3 --cloud-container-name bucket_name_here --cache-file path/to/cache/file
+```
+
+```bash
+uv run cloud-autopkg-runner --recipe Firefox.pkg.recipe --cache-plugin sqlite --cache-file path/to/cache/file
 ```

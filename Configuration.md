@@ -12,11 +12,13 @@ Please refer to the [[Command Line Arguments|Command-Line-Arguments]] for a desc
 
 ## Python Import
 
-If you are using Cloud AutoPkg Runner as a Python import, most of the same options are available, but they are set using `settings`.
+If you are using Cloud AutoPkg Runner as a Python import, most of the same options are available, but they are set using `Settings()`.
 
 ```python
-from cloud_autopkg_runner import settings
+from cloud_autopkg_runner import Settings
 
+settings = Settings()
+settings.cache_plugin = "json"
 settings.cache_file = "metadata_cache.json"
 settings.log_file = "autopkg_runner.log"
 settings.max_concurrency = 10

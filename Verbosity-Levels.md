@@ -7,8 +7,9 @@ uv run cloud-autopkg-runner -vv --recipe Firefox.pkg.recipe
 ```
 
 ```python
-from cloud_autopkg_runner import settings
+from cloud_autopkg_runner import Settings
 
+settings = Settings()
 settings.verbosity_level = 2
 ```
 
