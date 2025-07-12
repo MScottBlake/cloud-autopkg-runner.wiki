@@ -3,7 +3,7 @@
 Verbosity Levels can be set using the command line argument `-v` or using `settings.verbosity_level = 1` in Python.
 
 ```bash
-uv run cloud-autopkg-runner -vv --recipe Firefox.pkg.recipe
+cloud-autopkg-runner -vv --recipe Firefox.pkg.recipe
 ```
 
 ```python
