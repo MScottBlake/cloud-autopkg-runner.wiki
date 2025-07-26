@@ -22,8 +22,6 @@ async def main() -> None:
     recipe_list_path = Path("/path/to/recipe_list.json")
     recipe_list = json.loads(recipe_list_path.read_text())
 
-    await file_utils.create_dummy_files(recipe_list)
-
     for recipe_name in recipe_list:
         logger.info("Processing %s", recipe_name)
         recipe = Recipe(recipe_name)
