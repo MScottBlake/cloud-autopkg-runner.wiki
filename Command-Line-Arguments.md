@@ -24,3 +24,9 @@ Each plugin requires different arguments. Each of these arguments are required f
 | --cache-file CACHE_FILE            | azure, gcs, json, s3, sqlite | Path to the file that stores the download metadata cache. If the plugin is cloud-hosted, this is the path within the container. |
 | --cloud-container-name BUCKET_NAME | azure, gcs, s3               | The name of the container/bucket.                                                                                               |
 | --azure_account_url                | azure                        | The full account url. (`https://<storageaccountname>.blob.core.windows.net`)                                                    |
+
+## AutoPkg-specific Preferences
+
+| Argument                      | Description                                                                   |
+| ----------------------------- | ----------------------------------------------------------------------------- |
+| --autopkg-pref-file FILE_NAME | Path to an AutoPkg preferences file. The file can be in Plist or JSON format. |
