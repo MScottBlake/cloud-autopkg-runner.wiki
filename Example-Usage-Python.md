@@ -9,7 +9,7 @@ import asyncio
 import json
 from pathlib import Path
 
-from cloud_autopkg_runner import Recipe, Settings, file_utils, logging_config
+from cloud_autopkg_runner import Recipe, Settings, logging_config
 
 async def main() -> None:
     logger = logging_config.get_logger(__name__)
