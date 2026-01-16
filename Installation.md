@@ -4,9 +4,9 @@ Even though Cloud AutoPkg Runner can be run as a command line tool, it is instal
 
 ## Prerequisites
 
-* Requires macOS
-* Python 3.10 or higher
-* [AutoPkg](https://github.com/autopkg/autopkg) installed and configured
+- Requires macOS
+- Python 3.10 or higher
+- [AutoPkg](https://github.com/autopkg/autopkg) installed and configured
 
 ## UV
 
@@ -32,14 +32,14 @@ python3 -m pip install cloud-autopkg-runner
 poetry add cloud-autopkg-runner
 ```
 
-## Installing Cache Plugins
+## Installing Optional Cache Plugin Dependencies
 
-Some of the cache plugins require extra dependencies, so they need to be installed with the tool. While not all of the plugins need extra dependencies, it is considered best practice to designate your desired plugin to be prepared for future changes.
+Some of the cache plugins require extra dependencies to function. These "optional dependencies" can be installed alongside the main package.
 
 > [!NOTE]
 > Available options: `azure`, `gcs`, `json`, `s3`, `sqlite`.
 
-### Azure Blob Stoage
+### Azure Blob Storage
 
 ```bash
 uv add cloud-autopkg-runner[azure]
@@ -91,7 +91,7 @@ uv tool install cloud-autopkg-runner[sqlite]
 
 ### Combinations
 
-Multiple plugin dependencies can all be installed together if you need to make sure dependencies are full installed for all possibilities.
+Multiple optional dependencies can be installed together if you need to ensure dependencies are fully installed for all possibilities.
 
 ```bash
 uv add cloud-autopkg-runner[json,s3]
@@ -102,4 +102,4 @@ uv tool install cloud-autopkg-runner[json,s3]
 ```
 
 > [!NOTE]
-> While multiple plugins may be installed, only one plugin can be used at a time.
+> While multiple plugins may be installed, only one plugin can be used at a time via the `--cache-plugin` command-line argument or configuration.

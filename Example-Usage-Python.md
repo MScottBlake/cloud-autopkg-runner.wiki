@@ -1,4 +1,6 @@
-# Example Usage
+# Example Usage (Python)
+
+The `cloud-autopkg-runner` library can also be used programmatically within Python scripts, allowing for custom automation workflows. This page provides examples of common use cases.
 
 ## Verify Trust Info before Run
 
@@ -40,7 +42,7 @@ if __name__ == "__main__":
 
 ## Concurrent Recipe Processing
 
-This example demonstrates how to process multiple AutoPkg recipes concurrently using `asyncio.gather`. This can significantly speed up the overall execution time when dealing with many recipes, as I/O-bound tasks (like network downloads during `autopkg run`) can overlap.
+This example demonstrates how to process multiple AutoPkg recipes concurrently, leveraging `asyncio.gather` for efficient execution. This significantly speeds up overall execution time, especially for I/O-bound tasks like network downloads.
 
 ```python
 import asyncio

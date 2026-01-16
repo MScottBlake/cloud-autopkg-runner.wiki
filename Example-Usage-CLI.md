@@ -1,6 +1,6 @@
-# Example Usage
+# Example Usage (CLI)
 
-The cloud-autopkg-runner library provides a command-line interface (CLI) for running AutoPkg recipes. [uv](https://docs.astral.sh/uv/) is recommended (`uv run cloud-autopkg-runner [OPTIONS]`), but you can also call it from the command line as a Python module (`python3 -m cloud_autopkg_runner [OPTIONS]`).
+The `cloud-autopkg-runner` library provides a command-line interface (CLI) for running AutoPkg recipes. [uv](https://docs.astral.sh/uv/) is recommended (`uv run cloud-autopkg-runner [OPTIONS]`), but you can also call it from the command line as a Python module (`python3 -m cloud_autopkg_runner [OPTIONS]`).
 
 Please refer to [[Command Line Arguments|Command-Line-Arguments]] for a complete list of available command line arguments.
 
@@ -9,7 +9,7 @@ Please refer to [[Command Line Arguments|Command-Line-Arguments]] for a complete
 
 ## Running Recipes
 
-### Running a Recipe
+### Running a Single Recipe
 
 ```bash
 cloud-autopkg-runner --recipe Firefox.pkg.recipe
@@ -27,8 +27,8 @@ Create a JSON file (`recipes.json`) containing a list of recipe names:
 
 ```json
 [
-    "GoogleChrome.pkg.recipe"
-    "MicrosoftEdge.pkg.recipe",
+    "GoogleChrome.pkg.recipe",
+    "MicrosoftEdge.pkg.recipe"
 ]
 ```
 
@@ -38,12 +38,29 @@ Then, run the recipes using the `--recipe-list` option:
 cloud-autopkg-runner --recipe-list recipes.json
 ```
 
-### Specifying a Recipe List and an individual Recipe
+### Specifying a Recipe List and an Individual Recipe
 
-You can use a combination of these command line arguments for maximum flexibility and Cloud AutoPkg Runner will combine the list, de-duplicating recipes.
+You can use a combination of these command line arguments for maximum flexibility. Cloud AutoPkg Runner will combine the lists, de-duplicating recipes.
 
 ```bash
 cloud-autopkg-runner --recipe Firefox.pkg.recipe  --recipe-list recipes.json
+```
+
+## Configuration File Usage
+
+You can specify a configuration file to load settings. You can specify it with `--config-file`. Otherwise, settings found in `config.toml` or `pyproject.toml` will be auto-loaded.
+
+```toml
+# config-prod.yoml
+[cloud_autopkg_runner]
+recipes = [
+    "GoogleChrome.pkg.recipe",
+    "MicrosoftEdge.pkg.recipe"
+]
+```
+
+```bash
+cloud-autopkg-runner --config-file config-prod.toml
 ```
 
 ## Setting the Verbosity Level
@@ -54,12 +71,22 @@ Use the `-v` option to control the verbosity level. You can specify it multiple 
 cloud-autopkg-runner -vv --recipe Firefox.pkg.recipe
 ```
 
-## Specifying a Log File
+## Specifying Log Options
+
+### Specifying a Log File
 
 All logging is sent to the screen (`stdout`) according to the verbosity level. Use the `--log-file` option to send all output (regardless of verbosity level) to a log file as well.
 
 ```bash
 cloud-autopkg-runner --log-file /path/to/autopkg_runner.log --recipe Firefox.pkg.recipe
+```
+
+### Specifying a Log Format
+
+You can also specify the log format for the log file using `--log-format`.
+
+```bash
+cloud-autopkg-runner --log-file /path/to/autopkg_runner.log --log-format json --recipe Firefox.pkg.recipe
 ```
 
 ## Specifying a Report Directory
@@ -70,15 +97,23 @@ Cloud AutoPkg Runner calls each recipe with the `--report-plist` AutoPkg argumen
 cloud-autopkg-runner --report-dir /path/to/AutoPkg/reports --recipe Firefox.pkg.recipe
 ```
 
+## Setting a Recipe Timeout
+
+You can set a timeout for each individual recipe run using `--recipe-timeout`.
+
+```bash
+cloud-autopkg-runner --recipe-timeout 600 --recipe Firefox.pkg.recipe
+```
+
 ## Specifying Pre and/or Post Processors
 
-You can specify `--pre-processor` and/or `--post-processor` multiple times and Cloud AutoPkg Runner will make sure they are all added to the AutoPkg run command in the order they are defined.
+You can specify `--pre-processor` and/or `--post-processor` multiple times. Cloud AutoPkg Runner will make sure they are all added to the AutoPkg run command in the order they are defined.
 
 ```bash
 cloud-autopkg-runner --recipe Firefox.pkg.recipe --pre-processor MunkiSetDefaultCatalog
 ```
 
-## Using different cache plugins
+## Using Different Cache Plugins
 
 You can designate how the metadata cache is stored by changing the cache plugin that is used during operation.
 
