@@ -25,11 +25,17 @@ cache_file = "metadata_cache.sqlite"
 max_concurrency = 8
 log_file = "runner.log"
 verbosity_level = 2
+
+[tool.cloud_autopkg_runner.input_variables]
+KEY1 = "VALUE"
+KEY2 = "VALUE"
 ```
 
 ### `pyproject.toml`
 
-If your project already uses `pyproject.toml` (e.g., for Python packaging), you can integrate Cloud AutoPkg Runner's configuration within the `[tool.cloud_autopkg_runner]` table:
+If your project already uses `pyproject.toml` (e.g., for Python packaging), you
+can integrate Cloud AutoPkg Runner's configuration within the
+`[tool.cloud_autopkg_runner]` table:
 
 ```toml
 # pyproject.toml
@@ -37,6 +43,10 @@ If your project already uses `pyproject.toml` (e.g., for Python packaging), you 
 cache_plugin = "json"
 cache_file = "metadata_cache.json"
 max_concurrency = 4
+
+[tool.cloud_autopkg_runner.input_variables]
+KEY1 = "VALUE"
+KEY2 = "VALUE"
 ```
 
 ### Available Configuration Options
@@ -60,13 +70,18 @@ The following options can be configured in your `config.toml` or `pyproject.toml
 
 ## Command Line (CLI)
 
-If you are using Cloud AutoPkg Runner as a command line tool, configuration options can also be set as command line arguments. These arguments take precedence over settings in configuration files.
+If you are using Cloud AutoPkg Runner as a command line tool, configuration
+options can also be set as command line arguments. These arguments take
+precedence over settings in configuration files.
 
-Please refer to the [[Command Line Arguments|Command-Line-Arguments]] for a description of each argument.
+Please refer to the [[Command Line Arguments|Command-Line-Arguments]] for a
+description of each argument.
 
 ## Python Import
 
-When using Cloud AutoPkg Runner as a Python import, settings can be programmatically controlled using the `Settings` class. This allows for dynamic configuration within your Python applications.
+When using Cloud AutoPkg Runner as a Python import, settings can be
+programmatically controlled using the `Settings` class. This allows for dynamic
+configuration within your Python applications.
 
 ```python
 from cloud_autopkg_runner import Settings
